@@ -2,6 +2,7 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import java.awt.BorderLayout;
 import java.awt.Font;
+import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.datatransfer.StringSelection;
 import java.awt.event.KeyEvent;
@@ -18,7 +19,9 @@ import java.net.InetSocketAddress;
 import java.net.NetworkInterface;
 import java.nio.charset.StandardCharsets;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.Enumeration;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executors;
 import javax.swing.*;
@@ -91,7 +94,15 @@ public class SnServer {
                 }
             }
         });
-        frame.setSize(520, 640);
+        frame.setSize(500, 400);
+
+        // 창/작업표시줄 아이콘 (jar 안의 /icons/*.png — 없으면 기본 아이콘 유지)
+        List<Image> appIcons = new ArrayList<>();
+        for (int s : new int[]{16, 32, 48, 64, 128, 256}) {
+            java.net.URL u = SnServer.class.getResource("/icons/icon" + s + ".png");
+            if (u != null) appIcons.add(new ImageIcon(u).getImage());
+        }
+        if (!appIcons.isEmpty()) frame.setIconImages(appIcons);
 
         model = new DefaultTableModel(new Object[]{"날짜/시각", "시리얼"}, 0) {
             @Override public boolean isCellEditable(int row, int column) { return false; }
