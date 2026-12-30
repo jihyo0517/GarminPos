@@ -38,6 +38,13 @@ public class SnServer {
     private static final int MAX_ROWS = 1000;             // 장기 실행 시 메모리 무한 증가 방지
     private static final String DISCOVER_REQ = "SN_DISCOVER_V1";
     private static final String DISCOVER_RESP = "SN_SERVER_V1";
+    /** [안돼요] 버튼 안내 — 태블릿 접근성이 꺼지면 스캔이 조용히 안 들어오므로 복구 순서를 띄운다. */
+    private static final String HELP_TEXT =
+            "1. 태블릿에서 garminPos 앱 열기 (초록색 안드로이드 아이콘)\n"
+            + "2. 하단 [접근성 설정 열기] 터치\n"
+            + "3. [설치된 서비스] 터치\n"
+            + "4. garminPos 터치 후 [사용 중]으로 토글\n"
+            + "   (garminPos 바로가기 토글도 켬으로)";
     private static DefaultTableModel model;
     private static JTable table;
     private static JFrame frame;
@@ -145,8 +152,19 @@ public class SnServer {
         buttons.add(deleteSel);
         buttons.add(clear);
 
+        JButton help = new JButton("안돼요");
+        help.addActionListener(e -> JOptionPane.showMessageDialog(
+                frame, HELP_TEXT, "스캔이 안 들어올 때", JOptionPane.INFORMATION_MESSAGE));
+        JPanel helpBox = new JPanel();
+        helpBox.add(help);
+
+        // 기존 버튼들은 가운데 그대로, 안내 버튼만 오른쪽 끝에 고정 (창 크기를 바꿔도 유지)
+        JPanel south = new JPanel(new BorderLayout());
+        south.add(buttons, BorderLayout.CENTER);
+        south.add(helpBox, BorderLayout.EAST);
+
         frame.add(scroll, BorderLayout.CENTER);
-        frame.add(buttons, BorderLayout.SOUTH);
+        frame.add(south, BorderLayout.SOUTH);
         frame.setVisible(true);
     }
 
